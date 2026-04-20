@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cylinder Container with Lid</title>
+    <style>
+        body { margin: 0; }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // Create the cylinder
+        const geometry = new THREE.CylinderGeometry(1, 1, 3, 32);
+        const material = new THREE.MeshBasicMaterial({ color: 0x0077ff });
+        const cylinder = new THREE.Mesh(geometry, material);
+        scene.add(cylinder);
+
+        // Create the lid
+        const lidGeometry = new THREE.CylinderGeometry(1.1, 1.1, 0.2, 32);
+        const lidMaterial = new THREE.MeshBasicMaterial({ color: 0x0055cc });
+        const lid = new THREE.Mesh(lidGeometry, lidMaterial);
+        lid.position.y = 1.6; // Position the lid on top of the cylinder
+        scene.add(lid);
+
+        camera.position.z = 5;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            cylinder.rotation.y += 0.01;
+            lid.rotation.y += 0.01;
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>
